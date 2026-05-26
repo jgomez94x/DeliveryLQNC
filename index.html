@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Delivery LQNC">
+  <title>Delivery LQNC</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="appShell">
+    <header class="hero">
+      <div class="brandMark" aria-hidden="true">
+        <span>LQ</span>
+      </div>
+      <div>
+        <p class="eyebrow">Ferreteria La Concordia</p>
+        <h1>Delivery LQNC</h1>
+      </div>
+      <div class="heroTotal">
+        <span>Total</span>
+        <strong id="heroTotal">$0.00</strong>
+      </div>
+    </header>
+
+    <section class="quickStats" aria-label="Resumen rapido">
+      <article>
+        <span>Carreras</span>
+        <strong id="statCarreras">0</strong>
+      </article>
+      <article>
+        <span>Ultima</span>
+        <strong id="statUltima">--</strong>
+      </article>
+      <article>
+        <span>Rango</span>
+        <strong>0-12 km</strong>
+      </article>
+    </section>
+
+    <section class="grid">
+      <div class="panel primaryPanel">
+        <div class="panelHeader">
+          <div>
+            <h2>Delivery por kilometros</h2>
+            <p>Escribe, suma y sigue calculando sin tocar el mouse.</p>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>Kilometros</span>
+          <input id="kmInput" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej: 2.5 o 2,5">
+        </label>
+
+        <div id="resultado" class="resultBox" aria-live="polite">
+          <span>Resultado individual</span>
+          <strong>Listo para calcular</strong>
+        </div>
+
+        <div class="buttonRow">
+          <button id="btnCalcular" class="btn btnSoft" type="button">Calcular</button>
+          <button id="btnSumar" class="btn btnPrimary" type="button">Sumar carrera</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panelHeader">
+          <div>
+            <h2>Carrera especial</h2>
+            <p>Para viajes como Acarigua, compras o rutas fuera de tabla.</p>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>Nombre</span>
+          <input id="especialNombre" type="text" autocomplete="off" placeholder="Ej: Acarigua">
+        </label>
+
+        <label class="field">
+          <span>Monto</span>
+          <input id="especialPrecio" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej: 30">
+        </label>
+
+        <button id="btnEspecial" class="btn btnPrimary full" type="button">Sumar especial</button>
+      </div>
+    </section>
+
+    <section class="panel summaryPanel">
+      <div class="panelHeader">
+        <div>
+          <h2>Resumen</h2>
+          <p>Formato listo para copiar y pegar en WhatsApp.</p>
+        </div>
+        <button id="btnTabulador" class="iconButton" type="button" aria-label="Ver tabulador">?</button>
+      </div>
+
+      <div id="resumen" class="receipt emptyState">Todavia no hay carreras agregadas.</div>
+
+      <div class="buttonRow wrap">
+        <button id="btnCopiar" class="btn btnPrimary" type="button">Copiar WhatsApp</button>
+        <button id="btnGuardar" class="btn btnSoft" type="button">Guardar sumatoria</button>
+        <button id="btnEliminar" class="btn btnGhost" type="button">Eliminar ultima</button>
+        <button id="btnLimpiar" class="btn btnDanger" type="button">Limpiar</button>
+      </div>
+    </section>
+
+    <section class="panel historyPanel">
+      <div class="panelHeader">
+        <div>
+          <h2>Historial</h2>
+          <p>Ultimas 4 sumatorias guardadas en este dispositivo.</p>
+        </div>
+      </div>
+      <div id="historial" class="historyList emptyState">Sin historial guardado.</div>
+    </section>
+  </main>
+
+  <dialog id="tabuladorDialog" class="dialog">
+    <div class="dialogHeader">
+      <h2>Tabulador de precios</h2>
+      <button id="btnCerrarTabulador" class="iconButton" type="button" aria-label="Cerrar">x</button>
+    </div>
+    <div id="tabuladorLista" class="rateList"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
